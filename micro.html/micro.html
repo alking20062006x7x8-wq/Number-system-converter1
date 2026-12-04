@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>محاكي نظام الأرقام</title>
+
+    <style>
+        /* General Settings */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f3f6;
+            color: #263445;
+        }
+
+        /* Header */
+        header {
+            background-color: #24364b;
+            color: white;
+            padding: 25px 50px;
+            text-align: center; 
+        }
+
+        header h2 {
+            font-size: 23px;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+
+        header p {
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        /* Main */
+        main {
+            width: 100%;
+            padding: 50px 20px;
+        }
+
+        .converter {
+            background-color: white;
+            max-width: 650px;
+            margin: auto;
+            padding: 35px;
+            border: 1px solid #dce1e7;
+            border-radius: 6px;
+        }
+
+        /* Title */
+        .converter h1 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .converter > p {
+            color: #737e8b;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* Labels */
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+            margin-top: 20px;
+        }
+
+        /* Input and Select */
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd2dc;
+            border-radius: 4px;
+            font-size: 15px;
+            outline: none;
+            background-color: white;
+        }
+
+        input:focus, select:focus {
+            border-color: #365d83;
+        }
+
+        /* Button */
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            background-color: #24364b;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #344f6d;
+        }
+
+        /* Results */
+        #results {
+            margin-top: 35px;
+            border-top: 1px solid #e1e5ea;
+            padding-top: 22px;
+        }
+
+        #results h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        #results p {
+            padding: 13px;
+            margin-bottom: 8px;
+            background-color: #f3f5f8;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        #results span {
+            float: right;
+            font-weight: bold;
+            color: #24364b;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #7b8490;
+            font-size: 12px;
+        }/* Conversion Explanation */
+
+     .steps-container {
+     margin-top: 30px;
+    padding: 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    direction: ltr;
+   text-align: left;
+}
+
+.steps-container h3 {
+    color: #1e293b;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.steps-container h4 {
+    color: #2563eb;
+    font-size: 16px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.steps-container p {
+    background: white;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border-left: 4px solid #2563eb;
+    color: #334155;
+    font-size: 15px;
+}
+
+.steps-container h3:last-child {
+    background: #dbeafe;
+    padding: 15px;
+    border-radius: 8px;
+    color: #1d4ed8;
+    text-align: center;
+}
+
+#steps {
+    line-height: 1.8;
+}
+
+
+
+ </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>نظام الارقام</h2>
+        <p>التحويلات ما بين الانظمة</p>
+    </header>
+
+    <main>
+
+        <section class="converter">
+
+            <h1>محول نظام الأرقام</h1>
+
+            <p>تحويل الأرقام بين الأنظمة المختلفة.</p>
+
+            <label>اختر نظام الرقم</label>
+
+            <select id="system">
+                <option value="10">Decimal (Base 10)</option>
+                <option value="2">Binary (Base 2)</option>
+                <option value="8">Octal (Base 8)</option>
+                <option value="16">Hexadecimal (Base 16)</option>
+            </select>
+
+            <label>أدخل الرقم</label>
+
+            <input
+                type="text"
+                id="number"
+                placeholder="أدخل رقم"
+            >
+
+            <button id="convertBtn">اظغط  للتحويل</button>
+
+            <div id="results">
+
+                <h3>Conversion Results</h3>
+
+                <p>Binary: <span id="binary">-</span></p>
+
+                <p>Octal: <span id="octal">-</span></p>
+
+                <p>Decimal: <span id="decimal">-</span></p>
+
+                <p>Hexadecimal: <span id="hexadecimal">-</span></p>
+
+            </div>
+            <div class="steps-container">
+                <h3>Conversion Explanation</h3>
+             <div id="steps">
+              ستظهر هنا خطوات التحويل بالتفصيل
+            </div>
+</div>
+        </section>
+
+    </main>
+
+    <footer>
+        محاكي نظام الأرقام © 2026
+         طور بواسطة <a href=https://github.com/alking20062006x7x8-wq> Ossama Alfragi </a> 
+    </footer>
+
+    <script>
+         function explainConversion(number, fromBase, toBase) {
+
+    const digits = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+    number = number.toUpperCase();
+
+    let decimal = 0n;
+
+    let steps = "<h4>Step 1: Convert to Decimal</h4>";
+
+    // تحويل العدد إلى Decimal
+    for (let i = 0; i < number.length; i++) {
+
+        let digit = digits.indexOf(number[i]);
+
+        if (digit < 0 || digit >= fromBase) {
+            return "Invalid Number";
+        }
+
+        decimal = decimal * BigInt(fromBase) + BigInt(digit);
+    }
+
+    steps += `<p>Decimal Value = ${decimal}</p>`;
+
+    // إذا كان النظام المطلوب Decimal
+    if (toBase === 10) {
+        return steps;
+    }
+
+    steps += "<h4>Step 2: Repeated Division</h4>";
+
+    let temp = decimal;
+    let remainders = [];
+
+    if (temp === 0n) {
+        remainders.push("0");
+    }
+
+    while (temp > 0n) {
+
+        let remainder = temp % BigInt(toBase);
+
+        steps += `<p>
+            ${temp} ÷ ${toBase}
+            = ${temp / BigInt(toBase)}
+            والباقي ${remainder}
+        </p>`;
+
+        remainders.push(digits[Number(remainder)]);
+
+        temp = temp / BigInt(toBase);
+    }
+
+    steps += "<h4>Step 3: Read Remainders From Bottom to Top</h4>";
+
+    steps += `<h3>Final Result: ${remainders.reverse().join("")}</h3>`;
+
+    return steps;
+}
+
+        // Conversion Logic
+        document.getElementById("convertBtn").addEventListener("click", function() {
+
+            let number = document.getElementById("number").value.trim();
+
+            let system = parseInt(document.getElementById("system").value);
+
+            if (number === "") {
+                alert("Please enter a number");
+                return;
+            }
+
+            let decimal = parseInt(number, system);
+
+            if (isNaN(decimal) || !Number.isSafeInteger(decimal) ||
+                decimal < 0 || decimal.toString(system).toUpperCase() !== number.toUpperCase()) {
+                alert("Invalid number for selected system");
+                return;
+            }
+
+            document.getElementById("binary").textContent =
+                decimal.toString(2);
+
+            document.getElementById("octal").textContent =
+                decimal.toString(8);
+
+            document.getElementById("decimal").textContent =
+                decimal.toString(10);
+
+            document.getElementById("hexadecimal").textContent =
+                decimal.toString(16).toUpperCase();
+            // Conversion Explanation
+
+document.getElementById("steps").innerHTML =
+
+    "<h3>Binary Conversion</h3>" +
+    explainConversion(number, system, 2) +
+
+    "<h3>Octal Conversion</h3>" +
+    explainConversion(number, system, 8) +
+
+    "<h3>Decimal Conversion</h3>" +
+    explainConversion(number, system, 10) +
+
+    "<h3>Hexadecimal Conversion</h3>" +
+    explainConversion(number, system, 16);
+        });
+
+    </script>
+
+</body>
+</html>
